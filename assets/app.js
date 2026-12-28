@@ -219,12 +219,13 @@ function dash(){const E=$('#dashboard');if(!E)return;const v=k=>($(`[data-k="d:$
 function rep(){const E=$('#reppv');if(!E)return;const v=(k,p)=>{const x=($(`[data-k="r:${k}"]`)||{}).value;return x&&x.trim()?esc(x):`<span class="ph">[${p}]</span>`};
  E.innerHTML=`<h2>${v('h','หัวเรื่องที่บอกข้อสรุป พร้อมตัวเลขหลัก 1 ตัว')}</h2><p>เสนอ: ${v('to','ผู้บริหารหรือหน่วยงาน')} · จัดทำโดย: ${v('by','ทีม')} · วันที่: 13 มกราคม 2570 · ที่มา: ข้อมูลจำลองของหลักสูตร</p><p><b>เรื่องที่ขอให้ตัดสินใจ:</b> ${v('ask','มาตรการ ขอบเขต และวันที่เริ่ม')}</p><h3>สถานการณ์</h3><p>${v('sit','ตัวชี้วัด ค่าปัจจุบัน และเป้าหมาย')}</p><h3>ข้อค้นพบ</h3><ol><li>${v('f1','ข้อเท็จจริงพร้อมตัวเลข')}</li><li>${v('f2','ข้อเท็จจริงพร้อมตัวเลข')}</li><li>${v('f3','ผลกระทบต่อฝ่ายอื่น')}</li></ol><h3>ข้อเสนอและผลที่คาด</h3><p>${v('rec','มาตรการและผู้รับผิดชอบ')}</p><p><b>ผลที่คาด (ต่ำ / กลาง / สูง):</b> ${v('ben','ตัวเลข 3 กรณี')}</p><p><b>ค่าใช้จ่าย:</b> ${v('cost','บาท')}</p><p><b>ความเสี่ยงและเงื่อนไขที่ต้องหยุด:</b> ${v('risk','ความเสี่ยงและเงื่อนไข')}</p><p><b>ข้อจำกัด:</b> ${v('lim','สิ่งที่ข้อมูลยังตอบไม่ได้')}</p>`}
 window.addEventListener('dash',dash);
+document.addEventListener('input',e=>{if(e.target.id!=='mf')return;const q=e.target.value.trim();$$('#mt tbody tr').forEach(r=>r.hidden=q&&!r.textContent.includes(q))});
 /* ---------- เส้นทาง ---------- */
 const SITE=document.title,main=$('#main'),pages=$$('template[data-page]').map(t=>t.dataset.page);let cur='';
-function route(){const h=(location.hash||'#home').slice(1),m=h.match(/^s([123])-\d$/),p=m?'day'+m[1]:pages.includes(h)?h:'home';
+function route(){const h=(location.hash||'#home').slice(1),m=h.match(/^s([123])-\d[A-E]?$/),p=m?'day'+m[1]:pages.includes(h)?h:'home';
  if(p!==cur){cur=p;main.innerHTML='';main.append($(`template[data-page="${p}"]`).content.cloneNode(true));$$('.cell',main).forEach(cell);if(window.top!==window.self)$$('[data-act=print]',main).forEach(x=>x.remove());bind(main);dash();$$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
  document.title=p==='home'?SITE:$('h1',main).textContent+' — '+SITE;
- const t=m&&document.getElementById(h);t?t.scrollIntoView():window.scrollTo(0,0)}
+ const t=m&&document.getElementById(h);if(t&&t.tagName==='DETAILS')t.open=true;t?t.scrollIntoView():window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 /* สถานะการบันทึกคำตอบ */
 {const e=$('#engine'),x=$('#engineText');let ok=false;try{localStorage.setItem(P+'_t','1');ok=localStorage.getItem(P+'_t')==='1';localStorage.removeItem(P+'_t')}catch(_){}
